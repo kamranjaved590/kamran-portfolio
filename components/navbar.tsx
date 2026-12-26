@@ -70,9 +70,10 @@ export function Navbar() {
             priority
             className="h-10 w-10 shrink-0 rounded-full object-cover shadow-[0_0_20px_-4px_rgba(34,229,132,0.9)] ring-1 ring-emerald-400/50 transition-transform duration-300 hover:scale-105 hover:-rotate-3 sm:h-11 sm:w-11"
           />
-          <span className="hidden min-w-0 leading-tight min-[420px]:block">
-            <span className="block truncate font-display text-[15px] font-bold uppercase tracking-wide text-foreground">{site.name}</span>
-            <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-primary">{site.title}</span>
+          {/* Name + title stay visible on mobile too, just a little smaller */}
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-display text-[13px] font-bold uppercase tracking-wide text-foreground min-[420px]:text-[15px]">{site.name}</span>
+            <span className="block whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.08em] text-primary min-[420px]:text-[11px] min-[420px]:tracking-[0.14em]">{site.title}</span>
           </span>
         </Link>
 
