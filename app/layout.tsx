@@ -17,7 +17,7 @@ const title = `${site.name} | Frontend Developer | React.js & Next.js`;
 const description =
   "Portfolio of a Frontend Developer specializing in React.js, Next.js, TypeScript, and modern web development. Explore projects, technical skills, and professional experience.";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#050605" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#111827" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

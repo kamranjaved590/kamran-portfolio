@@ -29,7 +29,7 @@ function validate(values: Values): Errors {
 }
 
 const inputClass =
-  "w-full rounded-2xl border border-white/12 bg-white/[0.05] min-h-12 px-4 py-3 text-base text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] placeholder:text-muted-foreground/70 backdrop-blur transition-all duration-300 hover:border-emerald-400/40 focus:-translate-y-px focus:border-emerald-400/70 focus:outline-none focus:ring-4 focus:ring-emerald-400/20 focus:shadow-[0_0_28px_-10px_rgba(34,229,132,0.8)] aria-[invalid=true]:border-[#ff2d55]/70";
+  "w-full rounded-2xl border border-white/12 bg-white/[0.05] min-h-12 px-4 py-3 text-base text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] placeholder:text-muted-foreground/70 transition-all duration-300 hover:border-amber-400/40 focus:-translate-y-px focus:border-amber-400/70 focus:outline-none focus:ring-4 focus:ring-amber-400/20 aria-[invalid=true]:border-[#f59e0b]/70";
 
 export function ContactForm() {
   const [values, setValues] = useState<Values>(empty);
@@ -147,9 +147,9 @@ export function ContactForm() {
       {notice ? (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 text-sm leading-relaxed text-foreground"
+          className="flex items-start gap-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-relaxed text-foreground"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden />
           <p>{notice}</p>
         </div>
       ) : null}

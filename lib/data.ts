@@ -180,7 +180,7 @@ export const projects: Project[] = [
     ],
     liveUrl: null, // No live deployment yet
     githubUrl: "https://github.com/kamranjaved590/smarthrx",
-    accent: "from-emerald-600/80 via-green-600/60 to-red-600/80",
+    accent: "from-amber-500/80 to-amber-600/80",
     image: "/projects/smarthrx.jpg",
     imageAlt: "SmartHRX HR dashboard preview with employees, attendance, payroll and AI assistant",
     overview:
@@ -236,7 +236,7 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://poultryfarm1.vercel.app",
     githubUrl: "https://github.com/kamranjaved590/poultryfarm1",
-    accent: "from-emerald-500/80 via-green-600/60 to-emerald-700/80",
+    accent: "from-amber-500/80 to-amber-600/80",
     image: "/projects/al-madina-protein-farm.jpg",
     imageAlt: "Al-Madina Protein Farm poultry farm photo with bilingual business website preview",
     overview:
@@ -283,7 +283,7 @@ export const projects: Project[] = [
     ],
     liveUrl: null, // No live deployment yet
     githubUrl: "https://github.com/kamranjaved590/restaurant-pos-frontend",
-    accent: "from-red-600/80 via-emerald-600/60 to-green-700/80",
+    accent: "from-amber-500/80 to-amber-600/80",
     image: "/projects/restaurant-pos.jpg",
     imageAlt: "Restaurant POS preview with table order screens and checkout",
     overview:
@@ -330,7 +330,7 @@ export const projects: Project[] = [
     ],
     liveUrl: null, // No live deployment yet
     githubUrl: "https://github.com/kamranjaved590/wander-wise-trek",
-    accent: "from-emerald-500/80 via-green-600/60 to-red-600/80",
+    accent: "from-amber-500/80 to-amber-600/80",
     image: "/projects/travel-wanderly.jpg",
     imageAlt: "Travel Wanderly landing page preview with Santorini, Bali and Alps destinations",
     overview:

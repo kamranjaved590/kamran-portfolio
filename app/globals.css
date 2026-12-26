@@ -1,25 +1,22 @@
 @import "tailwindcss";
 
 /*
-  Kamran Javed — cinematic dark design system.
-  Near-black base, green primary glow, red secondary glow.
-  Dark-only by design (no light theme toggle).
+  Kamran Javed — simple dark design.
+  Charcoal background, white text, one amber accent. No neon glow.
 */
 
 :root {
-  --background: #050605;
-  --foreground: #f4f7f4;
-  --card: #0b0e0c;
-  --card-foreground: #f4f7f4;
-  --primary: #22e584;
-  --primary-foreground: #02120a;
-  --muted: #10140f;
-  --muted-foreground: #a7b3aa;
-  --accent: #131a15;
+  --background: #111827;
+  --foreground: #ffffff;
+  --card: #1f2937;
+  --card-foreground: #ffffff;
+  --primary: #f59e0b;
+  --primary-foreground: #111827;
+  --muted: #1f2937;
+  --muted-foreground: #d1d5db;
+  --accent: #1f2937;
   --border: rgba(255, 255, 255, 0.09);
-  --ring: #22e584;
-  --glow-green: rgba(34, 229, 132, 0.55);
-  --glow-red: rgba(255, 45, 85, 0.5);
+  --ring: #f59e0b;
 }
 
 @theme inline {
@@ -49,10 +46,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(56rem 30rem at 88% -8%, rgba(255, 45, 85, 0.12), transparent 60%),
-    radial-gradient(52rem 30rem at -12% 14%, rgba(34, 229, 132, 0.12), transparent 60%),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -62,7 +56,7 @@ body {
 }
 img, svg, video { max-width: 100%; }
 
-::selection { background: rgba(34, 229, 132, 0.4); color: #fff; }
+::selection { background: #f59e0b; color: #111827; }
 
 :focus-visible {
   outline: 2px solid var(--ring);
@@ -72,107 +66,53 @@ img, svg, video { max-width: 100%; }
 /* ---------- Display typography helpers ---------- */
 .font-display { font-family: var(--font-space-grotesk), var(--font-geist-sans), system-ui, sans-serif; }
 
-.text-glow-green { text-shadow: 0 0 18px rgba(34, 229, 132, 0.55), 0 0 46px rgba(34, 229, 132, 0.3); }
-.text-glow-red { text-shadow: 0 0 18px rgba(255, 45, 85, 0.55), 0 0 46px rgba(255, 45, 85, 0.3); }
 
 /* Hollow outline display text (stroke only, transparent fill) */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(244, 247, 244, 0.55);
-}
-.text-outline-green {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(34, 229, 132, 0.75);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
 }
 @media (min-width: 640px) {
-  .text-outline, .text-outline-green { -webkit-text-stroke-width: 2px; }
+  .text-outline { -webkit-text-stroke-width: 2px; }
 }
 
-/* Chromatic offset echo behind display words (green/red split) */
-.chromatic-text { position: relative; display: inline-block; }
-.chromatic-text::before,
-.chromatic-text::after {
-  content: attr(data-text);
-  position: absolute; inset: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-.chromatic-text::before { color: rgba(34, 229, 132, 0.55); transform: translate(-3px, 2px); z-index: -1; }
-.chromatic-text::after { color: rgba(255, 45, 85, 0.55); transform: translate(3px, -2px); z-index: -2; }
 
 /* ---------- Surfaces ---------- */
 .glass {
-  /* Fairly opaque so nav/menu text stays readable over bright content
-     scrolling underneath (verified at 320–430px). */
-  background: rgba(10, 13, 11, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(17, 24, 39, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
 }
 
 /* Near-solid variant for the mobile menu panel, which opens over the
    huge hero text — plain .glass let that text show through the links. */
-.glass-solid { background: rgba(8, 11, 9, 0.97); }
+.glass-solid { background: #111827; }
 
 .card-premium {
   position: relative;
-  background:
-    linear-gradient(160deg, rgba(34, 229, 132, 0.07), rgba(255, 255, 255, 0) 42%),
-    linear-gradient(180deg, #0d110e, var(--card));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 18px 40px -18px rgba(0, 0, 0, 0.8);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
-}
-.card-premium::before {
-  content: "";
-  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background:
-    radial-gradient(26rem 13rem at 15% -10%, rgba(34, 229, 132, 0.2), transparent 65%),
-    radial-gradient(22rem 12rem at 90% 110%, rgba(255, 45, 85, 0.16), transparent 65%);
-  opacity: 0; transition: opacity 0.45s ease;
+  background: var(--card);
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 .card-premium:hover {
-  transform: translateY(-6px);
-  border-color: rgba(34, 229, 132, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 28px 56px -20px rgba(0, 0, 0, 0.9),
-    0 30px 64px -28px rgba(34, 229, 132, 0.55),
-    0 18px 48px -30px rgba(255, 45, 85, 0.5);
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.55);
 }
-.card-premium:hover::before { opacity: 1; }
 .card-premium > *:not(.absolute) { position: relative; z-index: 1; }
 
-.icon-tile {
-  box-shadow: 0 10px 26px -8px rgba(34, 229, 132, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-}
-.group:hover .icon-tile, .card-premium:hover .icon-tile {
-  transform: translateY(-2px) scale(1.06) rotate(-3deg);
-  box-shadow: 0 16px 34px -10px rgba(255, 45, 85, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
+.icon-tile { transition: transform 0.3s ease; }
+.group:hover .icon-tile, .card-premium:hover .icon-tile { transform: translateY(-2px); }
 
 .dot-grid {
-  background-image: radial-gradient(circle, rgba(167, 179, 170, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
-/* Fine scanline / film texture for hero + footer */
-.scanlines {
-  background-image: repeating-linear-gradient(
-    0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px
-  );
-}
 
 /* ---------- Motion ---------- */
 @keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 .animate-float-slow { animation: float-slow 5.5s ease-in-out infinite; }
 .animate-float-slower { animation: float-slow 7s ease-in-out 1.2s infinite; }
 
-@keyframes orb-drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(26px, 18px) scale(1.08); } }
-.animate-orb { animation: orb-drift 11s ease-in-out infinite; }
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .animate-marquee { animation: marquee 30s linear infinite; }
@@ -190,7 +130,7 @@ img, svg, video { max-width: 100%; }
 @keyframes scroll-cue { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(7px); opacity: 0.45; } }
 .animate-scroll-cue { animation: scroll-cue 1.9s ease-in-out infinite; }
 
-@keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 229, 132, 0.55); } 50% { box-shadow: 0 0 0 7px rgba(34, 229, 132, 0); } }
+@keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); } 50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); } }
 .animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
 
 /* Custom cursor ring (desktop, fine pointer only — enabled from JS) */
@@ -198,8 +138,7 @@ img, svg, video { max-width: 100%; }
   position: fixed; left: 0; top: 0; z-index: 90;
   pointer-events: none;
   border-radius: 9999px;
-  border: 1.5px solid rgba(34, 229, 132, 0.75);
-  box-shadow: 0 0 14px rgba(34, 229, 132, 0.35), inset 0 0 10px rgba(255, 45, 85, 0.18);
+  border: 1.5px solid rgba(245, 158, 11, 0.75);
   transform: translate(-50%, -50%);
   transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
   will-change: transform;
@@ -217,7 +156,7 @@ img, svg, video { max-width: 100%; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .animate-marquee, .animate-orb, .animate-float-slow, .animate-float-slower,
+  .animate-marquee, .animate-float-slow, .animate-float-slower,
   .animate-scroll-cue, .animate-pulse-dot { animation: none !important; }
   .cursor-ring { display: none !important; }
 }
@@ -225,26 +164,12 @@ img, svg, video { max-width: 100%; }
 /* Mobile performance: same look, far less GPU work while scrolling.
    Big blur filters + backdrop-blur + infinite animations are the main
    cause of jerky scrolling on phones, so they are lightened here.
-   Desktop keeps the full premium effects above. */
+    */
 @media (max-width: 768px) {
-  .glass {
-    background: rgba(10, 13, 11, 0.94);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  /* Glow orbs become soft radial washes instead of filtered layers */
-  .animate-orb, .animate-float-slow, .animate-float-slower,
+  .animate-float-slow, .animate-float-slower,
   .animate-scroll-cue { animation: none; }
-  .blur-3xl, .blur-2xl { filter: blur(28px); opacity: 0.55; }
-  .backdrop-blur, .backdrop-blur-md {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
   .marquee-mask { mask-image: none; -webkit-mask-image: none; }
-  .card-premium { box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8); }
-  .card-premium::before { display: none; }
-  .text-glow-green, .text-glow-red { text-shadow: 0 0 12px rgba(34, 229, 132, 0.35); }
-  .chromatic-text::before, .chromatic-text::after { mix-blend-mode: normal; }
+  .card-premium { box-shadow: none; }
 }
 
 /* ---------- Lightweight reveal + rotating role (no JS) ---------- */

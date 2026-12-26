@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Download, Menu, X } from "lucide-react";
@@ -9,7 +8,7 @@ import { navLinks, site } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
-/** Floating glassy pill navigation. */
+/** Simple pill navigation with an amber KJ box logo. */
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -62,18 +61,11 @@ export function Navbar() {
         aria-label="Main navigation"
         className={cn(
           "glass mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full py-1.5 pl-2 pr-2 transition-shadow duration-300 sm:h-16 sm:pl-3 sm:pr-3",
-          scrolled && "shadow-[0_22px_50px_-18px_rgba(0,0,0,0.9),0_10px_36px_-18px_rgba(34,229,132,0.45)]",
+          scrolled && "",
         )}
       >
         <Link href={hrefFor("#home")} className="flex min-h-11 min-w-11 items-center gap-2.5 rounded-full" aria-label={`${site.name} — home`}>
-          <Image
-            src="/logo.png"
-            alt={`${site.name} KJ logo`}
-            width={44}
-            height={44}
-            loading="eager"
-            className="h-10 w-10 shrink-0 rounded-full object-cover shadow-[0_0_20px_-4px_rgba(34,229,132,0.9)] ring-1 ring-emerald-400/50 transition-transform duration-300 hover:scale-105 hover:-rotate-3 sm:h-11 sm:w-11"
-          />
+          <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary font-display text-sm font-bold text-primary-foreground sm:h-11 sm:w-11">KJ</span>
           {/* Name + title stay visible on mobile too, just a little smaller */}
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-display text-[13px] font-bold uppercase tracking-wide text-foreground min-[420px]:text-[15px]">{site.name}</span>
@@ -93,7 +85,7 @@ export function Navbar() {
                     // min-h-11 keeps every nav link a 44px touch target
                     "relative inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:text-foreground xl:px-4",
                     isActive
-                      ? "bg-gradient-to-r from-emerald-500/25 to-red-500/20 text-foreground shadow-[inset_0_0_0_1px_rgba(34,229,132,0.4),0_0_18px_-6px_rgba(34,229,132,0.8)]"
+                      ? "bg-amber-500/15 text-foreground"
                       : "text-muted-foreground",
                   )}
                 >
@@ -133,7 +125,7 @@ export function Navbar() {
                   className={cn(
                     "flex min-h-11 items-center rounded-full px-4 py-3 font-display text-[15px] font-semibold uppercase tracking-wide transition-colors hover:bg-white/10",
                     pathname === "/" && active === link.id
-                      ? "bg-gradient-to-r from-emerald-500/25 to-red-500/20 text-foreground"
+                      ? "bg-amber-500/15 text-foreground"
                       : "text-muted-foreground",
                   )}
                 >

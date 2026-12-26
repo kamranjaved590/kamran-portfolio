@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Subtle trailing cursor ring — desktop fine-pointer only.
- * The native cursor stays visible; this is a soft green/red glow ring
+ * The native cursor stays visible; this is a soft amber ring
  * that grows over interactive elements. Disabled for touch and
  * prefers-reduced-motion.
  */
@@ -39,8 +39,8 @@ export function CustomCursor() {
       ring.style.width = `${size}px`;
       ring.style.height = `${size}px`;
       ring.style.borderColor = interactive
-        ? "rgba(255, 45, 85, 0.85)"
-        : "rgba(34, 229, 132, 0.75)";
+        ? "rgba(245, 158, 11, 0.85)"
+        : "rgba(245, 158, 11, 0.75)";
     };
     const onLeave = () => {
       visible = false;

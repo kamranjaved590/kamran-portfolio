@@ -51,18 +51,14 @@ function CvButton({ size = "lg" }: { size?: "sm" | "lg" }) {
 function Hero() {
   return (
     <section id="home" className="relative overflow-hidden pb-14 pt-24 sm:pb-20 sm:pt-28 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-10 lg:pt-20">
-      {/* Cinematic backdrop: green/red glow orbs, dot grid, scanlines */}
-      <div aria-hidden className="dot-grid absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_32%,black,transparent)]" />
-      <div aria-hidden className="scanlines absolute inset-0 opacity-70 [mask-image:linear-gradient(180deg,black,transparent_75%)]" />
-      <div aria-hidden className="animate-orb absolute -top-36 left-[6%] h-96 w-96 rounded-full bg-emerald-500/25 blur-3xl" />
-      <div aria-hidden className="animate-orb absolute right-[-6rem] top-24 h-80 w-80 rounded-full bg-[#ff2d55]/25 blur-3xl [animation-delay:2.5s]" />
-      <div aria-hidden className="absolute bottom-0 left-1/2 h-px w-[92%] -translate-x-1/2 bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
+      {/* Simple charcoal background */}
+      <div aria-hidden className="absolute bottom-0 left-1/2 h-px w-[92%] -translate-x-1/2 bg-white/10" />
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12 lg:px-8">
         <div className="min-w-0">
           <Reveal>
             <span className="glass inline-flex max-w-full items-center gap-2.5 rounded-full px-4 py-2 text-[13px] font-medium text-neutral-200">
-              <span aria-hidden className="animate-pulse-dot h-2 w-2 shrink-0 rounded-full bg-[#22e584]" />
+              <span aria-hidden className="animate-pulse-dot h-2 w-2 shrink-0 rounded-full bg-[#f59e0b]" />
               <span className="min-w-0">{site.availability}</span>
             </span>
           </Reveal>
@@ -72,10 +68,10 @@ function Hero() {
               Hi, I&apos;m
             </p>
             <h1 className="mt-2 font-display font-bold uppercase leading-[0.9] tracking-tight">
-              <span className="chromatic-text block text-[clamp(2.75rem,12vw,4rem)] text-white lg:text-[clamp(3.25rem,5vw,4.25rem)]" data-text="Kamran">
+              <span className="block text-[clamp(2.75rem,12vw,4rem)] text-white lg:text-[clamp(3.25rem,5vw,4.25rem)]">
                 Kamran
               </span>
-              <span className="text-outline-green block text-[clamp(2.75rem,12vw,4rem)] lg:text-[clamp(3.25rem,5vw,4.25rem)]">
+              <span className="block text-primary text-[clamp(2.75rem,12vw,4rem)] lg:text-[clamp(3.25rem,5vw,4.25rem)]">
                 Javed
               </span>
             </h1>
@@ -114,7 +110,7 @@ function Hero() {
                 href={site.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center gap-1.5 font-medium transition-colors hover:text-[#ff5c7a]"
+                className="flex min-h-11 items-center gap-1.5 font-medium transition-colors hover:text-primary"
                 aria-label="LinkedIn profile (opens in a new tab)"
               >
                 <LinkedinIcon className="h-4.5 w-4.5" /> LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -132,9 +128,8 @@ function Hero() {
           </Reveal>
         </div>
 
-        {/* Tilted photo card with chromatic glow frame */}
+        {/* Photo card */}
         <Reveal delay={0.12} className="relative mx-auto w-full min-w-0 max-w-[21rem] sm:max-w-sm lg:mx-0 lg:max-w-[21rem] lg:justify-self-end">
-          <div aria-hidden className="absolute -inset-4 rotate-3 rounded-[2.2rem] bg-gradient-to-br from-emerald-500/40 via-transparent to-[#ff2d55]/40 blur-2xl" />
           <div className="group relative rotate-2 transition-transform duration-500 ease-out hover:rotate-0">
             <div className="glass relative overflow-hidden rounded-[1.9rem] p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]">
               {site.photoUrl ? (
@@ -150,10 +145,10 @@ function Hero() {
                   className="aspect-[4/4.1] w-full rounded-[1.5rem] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:aspect-[4/4.4] lg:aspect-[4/3.95]"
                 />
               ) : null}
-              <span aria-hidden className="animate-float-slow absolute left-5 top-5 rounded-full border border-white/30 bg-black/55 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md">
+              <span aria-hidden className="animate-float-slow absolute left-5 top-5 rounded-full border border-white/30 bg-black/55 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xl">
                 React.js
               </span>
-              <span aria-hidden className="animate-float-slower absolute right-5 top-20 rounded-full border border-white/30 bg-black/55 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md">
+              <span aria-hidden className="animate-float-slower absolute right-5 top-20 rounded-full border border-white/30 bg-black/55 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xl">
                 Next.js
               </span>
               <div className="flex items-center justify-between gap-3 px-4 py-3.5 text-[13px] leading-snug sm:px-5 sm:text-sm lg:py-3">
@@ -161,7 +156,7 @@ function Hero() {
                   <Briefcase className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                   <span className="min-w-0">{site.goal}</span>
                 </span>
-                <span aria-hidden className="hidden shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-[#ff5c7a] min-[420px]:block">
+                <span aria-hidden className="hidden shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-primary min-[420px]:block">
                   Lahore, PK
                 </span>
               </div>
@@ -194,7 +189,7 @@ function Marquee() {
           <span className="px-5 font-display text-lg font-bold uppercase tracking-wide text-neutral-300 sm:text-xl">
             {item}
           </span>
-          <span aria-hidden className="h-2 w-2 rotate-45 bg-gradient-to-br from-[#22e584] to-[#ff2d55] shadow-[0_0_10px_rgba(34,229,132,0.8)]" />
+          <span aria-hidden className="h-2 w-2 rotate-45 bg-primary" />
         </span>
       ))}
     </div>
@@ -216,24 +211,22 @@ function Manifesto() {
   const lines: React.ReactNode[] = [
     <>I don&apos;t just build pages.</>,
     <>
-      I build <span className="bg-gradient-to-r from-[#22e584] to-emerald-300 bg-clip-text text-transparent">interfaces</span>
+      I build <span className="text-primary">interfaces</span>
     </>,
     <>
       people <span className="text-outline">actually</span> enjoy
     </>,
     <>
-      using — <span className="bg-gradient-to-r from-[#ff2d55] to-rose-300 bg-clip-text text-transparent">fast, clean,</span>
+      using — <span className="text-primary">fast, clean,</span>
     </>,
     <>and made to be remembered.</>,
   ];
   return (
     <section aria-label="Manifesto" className="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-10">
-      <div aria-hidden className="animate-orb absolute left-[-8rem] top-1/3 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
-      <div aria-hidden className="animate-orb absolute bottom-0 right-[-6rem] h-72 w-72 rounded-full bg-[#ff2d55]/15 blur-3xl [animation-delay:4s]" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="mb-8 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-            <span className="text-[#ff2d55]">●</span> The idea
+            <span className="text-[#f59e0b]">●</span> The idea
           </p>
         </Reveal>
         <div className="font-display text-[clamp(1.9rem,5.5vw,3.6rem)] font-bold uppercase leading-[1.08] tracking-tight text-white">
@@ -277,7 +270,7 @@ function About() {
           title={
             <>
               Software Engineer,
-              <span className="block bg-gradient-to-r from-[#22e584] to-[#ff2d55] bg-clip-text text-transparent">
+              <span className="block text-primary">
                 Frontend at Heart
               </span>
             </>
@@ -317,7 +310,7 @@ function About() {
             {points.map((point, i) => (
               <Reveal key={point.title} delay={i * 0.08}>
                 <div className="card-premium group flex gap-4 rounded-[1.5rem] border border-white/10 bg-card p-5 sm:p-6">
-                  <span className="icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/30 to-[#ff2d55]/30 text-primary ring-1 ring-emerald-400/30">
+                  <span className="icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-primary ring-1 ring-amber-400/30">
                     <point.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div className="min-w-0">
@@ -328,7 +321,7 @@ function About() {
               </Reveal>
             ))}
             <Reveal delay={0.24}>
-              <div className="card-premium rounded-[1.5rem] border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[#ff2d55]/15 p-5 sm:p-6">
+              <div className="card-premium rounded-[1.5rem] border border-amber-400/30 bg-amber-500/15 p-5 sm:p-6">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-primary">
                   <GraduationCap className="h-4 w-4" aria-hidden /> Education
                 </p>
@@ -349,7 +342,6 @@ function About() {
 function Services() {
   return (
     <section id="services" className="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-10">
-      <div aria-hidden className="absolute right-[-10rem] top-0 h-96 w-96 rounded-full bg-[#ff2d55]/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="02"
@@ -357,7 +349,7 @@ function Services() {
           title={
             <>
               What I can
-              <span className="block bg-gradient-to-r from-[#22e584] to-[#ff2d55] bg-clip-text text-transparent">
+              <span className="block text-primary">
                 build for you
               </span>
             </>
@@ -371,7 +363,7 @@ function Services() {
               <Reveal key={service.title} delay={i * 0.08} className="h-full">
                 <article className="card-premium group flex h-full min-w-0 flex-col rounded-[1.75rem] border border-white/10 bg-card p-6 sm:p-8">
                   <div className="flex items-start justify-between gap-4">
-                    <span className="icon-tile flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-[#ff2d55] p-3.5 text-white ring-1 ring-white/25">
+                    <span className="icon-tile flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 p-3.5 text-white ring-1 ring-white/25">
                       <Icon className="h-6 w-6" aria-hidden />
                     </span>
                     <span aria-hidden className="text-outline font-display text-5xl font-bold leading-none opacity-70">
@@ -387,7 +379,7 @@ function Services() {
                   <ul className="mt-5 space-y-2 border-t border-white/10 pt-5">
                     {service.points.map((point) => (
                       <li key={point} className="flex min-w-0 items-start gap-2.5 text-sm text-neutral-300">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#22e584]" aria-hidden />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#f59e0b]" aria-hidden />
                         {point}
                       </li>
                     ))}
@@ -406,7 +398,6 @@ function Services() {
 function Skills() {
   return (
     <section id="skills" className="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-10">
-      <div aria-hidden className="absolute left-[-10rem] top-24 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="03"
@@ -414,7 +405,7 @@ function Skills() {
           title={
             <>
               Tools I
-              <span className="block bg-gradient-to-r from-[#22e584] to-[#ff2d55] bg-clip-text text-transparent">
+              <span className="block text-primary">
                 build with
               </span>
             </>
@@ -427,8 +418,8 @@ function Skills() {
           <ol className="mb-10 flex flex-wrap gap-2.5 sm:mb-12 sm:gap-3" aria-label="Main skills">
             {mainSkills.map((skill, i) => (
               <li key={skill}>
-                <span className="glass group inline-flex items-center gap-2.5 rounded-full py-2.5 pl-4 pr-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/60 hover:shadow-[0_0_28px_-8px_rgba(34,229,132,0.9)]">
-                  <span aria-hidden className="font-mono text-[11px] font-bold text-[#ff2d55]">
+                <span className="glass group inline-flex items-center gap-2.5 rounded-full py-2.5 pl-4 pr-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/60">
+                  <span aria-hidden className="font-mono text-[11px] font-bold text-[#f59e0b]">
                     0{i + 1}
                   </span>
                   <span className="font-display text-base font-bold text-white sm:text-lg">{skill}</span>
@@ -452,7 +443,7 @@ function Skills() {
                 )}
               >
                 <article className="card-premium group h-full min-w-0 rounded-[1.75rem] border border-white/10 bg-card p-6">
-                  <span className="icon-tile flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-[#ff2d55] text-white ring-1 ring-white/25">
+                  <span className="icon-tile flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-white ring-1 ring-white/25">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className="mt-5 font-display text-lg font-bold text-foreground">{category.title}</h3>
@@ -478,8 +469,6 @@ function Skills() {
 function Projects() {
   return (
     <section id="projects" className="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-10">
-      <div aria-hidden className="absolute right-[-8rem] top-40 h-96 w-96 rounded-full bg-[#ff2d55]/10 blur-3xl" />
-      <div aria-hidden className="absolute bottom-0 left-[-8rem] h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="04"
@@ -487,7 +476,7 @@ function Projects() {
           title={
             <>
               Real projects,
-              <span className="block bg-gradient-to-r from-[#22e584] to-[#ff2d55] bg-clip-text text-transparent">
+              <span className="block text-primary">
                 real skills
               </span>
             </>
@@ -535,7 +524,7 @@ function Experience() {
           title={
             <>
               My journey
-              <span className="block bg-gradient-to-r from-[#22e584] to-[#ff2d55] bg-clip-text text-transparent">
+              <span className="block text-primary">
                 so far
               </span>
             </>
@@ -543,10 +532,10 @@ function Experience() {
           description="Honest experience: hands-on project development and learning, building toward a professional frontend role."
         />
         <ol className="relative max-w-5xl space-y-6 sm:space-y-8">
-          <span aria-hidden className="absolute bottom-6 left-5 top-6 w-px bg-gradient-to-b from-[#22e584]/60 via-white/15 to-[#ff2d55]/60 sm:left-6" />
+          <span aria-hidden className="absolute bottom-6 left-5 top-6 w-px bg-white/15 sm:left-6" />
           {items.map((item, i) => (
             <li key={item.title} className="relative flex gap-3.5 sm:gap-5">
-              <span className="relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-[#ff2d55] text-white shadow-[0_0_24px_-6px_rgba(34,229,132,0.9)] ring-4 ring-background sm:h-12 sm:w-12">
+              <span className="relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-white ring-4 ring-background sm:h-12 sm:w-12">
                 <item.icon className="h-4.5 w-4.5" aria-hidden />
               </span>
               <Reveal delay={i * 0.1} className="min-w-0 flex-1">
@@ -559,7 +548,7 @@ function Experience() {
                   <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
                     {item.points.map((point) => (
                       <li key={point} className="flex min-w-0 gap-2.5">
-                        <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#22e584] to-[#ff2d55]" />
+                        <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                         {point}
                       </li>
                     ))}
@@ -602,7 +591,7 @@ function Profiles() {
           title={
             <>
               GitHub <span className="text-outline">&amp;</span>{" "}
-              <span className="bg-gradient-to-r from-[#22e584] to-[#ff2d55] bg-clip-text text-transparent">
+              <span className="text-primary">
                 LinkedIn
               </span>
             </>
@@ -612,7 +601,7 @@ function Profiles() {
           {cards.map((card, i) => (
             <Reveal key={card.title} delay={i * 0.08} className="h-full">
               <article className="card-premium group flex h-full min-w-0 flex-col rounded-[1.75rem] border border-white/10 bg-card p-6 sm:p-8">
-                <span className="icon-tile flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/30 to-[#ff2d55]/30 text-white ring-1 ring-emerald-400/30">
+                <span className="icon-tile flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/15 text-white ring-1 ring-amber-400/30">
                   {card.icon}
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-bold text-foreground">{card.title}</h3>
@@ -639,7 +628,6 @@ function Profiles() {
 function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-10">
-      <div aria-hidden className="animate-orb absolute left-1/2 top-0 h-72 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-emerald-500/15 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="07"
@@ -647,7 +635,7 @@ function Contact() {
           title={
             <>
               Let&apos;s talk
-              <span className="block bg-gradient-to-r from-[#22e584] to-[#ff2d55] bg-clip-text text-transparent">
+              <span className="block text-primary">
                 about your project
               </span>
             </>
@@ -699,9 +687,9 @@ function Contact() {
                   </a>
                 </div>
               </div>
-              <div className="card-premium rounded-[1.75rem] border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[#ff2d55]/15 p-6">
+              <div className="card-premium rounded-[1.75rem] border border-amber-400/30 bg-amber-500/15 p-6">
                 <p className="flex items-center gap-2.5 font-display font-bold text-foreground">
-                  <span aria-hidden className="animate-pulse-dot h-2 w-2 shrink-0 rounded-full bg-[#22e584]" />
+                  <span aria-hidden className="animate-pulse-dot h-2 w-2 shrink-0 rounded-full bg-[#f59e0b]" />
                   {site.availability}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

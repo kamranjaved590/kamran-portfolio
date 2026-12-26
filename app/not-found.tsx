@@ -7,9 +7,8 @@ export default function NotFound() {
     <div className="relative flex flex-col items-center overflow-x-clip px-4 pb-20 pt-32 text-center sm:pb-28 sm:pt-40">
       <div
         aria-hidden
-        className="absolute left-1/2 top-24 h-64 w-[28rem] -translate-x-1/2 rounded-full bg-emerald-600/15 blur-3xl"
       />
-      <p className="relative bg-gradient-to-r from-[#22e584] to-[#ff2d55] bg-clip-text font-display text-7xl sm:text-8xl font-bold text-transparent">
+      <p className="relative bg-primary bg-clip-text font-display text-7xl sm:text-8xl font-bold text-transparent">
         404
       </p>
       <h1 className="relative mt-4 font-display text-2xl font-bold uppercase tracking-wide text-foreground">Page Not Found</h1>

@@ -121,7 +121,7 @@ export default async function ProjectPage({
             <ul className="space-y-2">
               {project.objectives.map((item) => (
                 <li key={item} className="flex gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#22e584]" aria-hidden /> {item}
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#f59e0b]" aria-hidden /> {item}
                 </li>
               ))}
             </ul>
@@ -130,7 +130,7 @@ export default async function ProjectPage({
             <ul className="space-y-2">
               {project.role.map((item) => (
                 <li key={item} className="flex gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#22e584]" aria-hidden /> {item}
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#f59e0b]" aria-hidden /> {item}
                 </li>
               ))}
             </ul>
@@ -139,7 +139,7 @@ export default async function ProjectPage({
             <ul className="grid gap-2 sm:grid-cols-2">
               {project.features.map((feature) => (
                 <li key={feature} className="flex gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#22e584]" aria-hidden /> {feature}
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#f59e0b]" aria-hidden /> {feature}
                 </li>
               ))}
             </ul>
@@ -167,7 +167,7 @@ export default async function ProjectPage({
               </span>
               <span className="mt-1.5 block break-words text-lg font-bold text-foreground sm:text-xl">{next.title}</span>
             </span>
-            <span className="flex h-11 w-11 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-[#ff2d55] text-white shadow-lg shadow-emerald-600/25 transition-transform group-hover:translate-x-1">
+            <span className="flex h-11 w-11 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-amber-500/15 text-white shadow-lg shadow-amber-600/25 transition-transform group-hover:translate-x-1">
               <ArrowRight className="h-5 w-5" aria-hidden />
             </span>
           </Link>

@@ -54,8 +54,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <ProjectVisual project={project} />
         <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7">
           <p className="mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
-            <span className="font-mono text-[#ff2d55]">{project.number}</span>
-            <span aria-hidden className="h-px w-6 bg-gradient-to-r from-[#22e584] to-[#ff2d55]" />
+            <span className="font-mono text-[#f59e0b]">{project.number}</span>
+            <span aria-hidden className="h-px w-6 bg-primary" />
             {project.category}
           </p>
           <h3 className="font-display text-[1.35rem] font-bold leading-snug text-foreground sm:text-2xl">
@@ -68,7 +68,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <ul className="mt-4 space-y-1.5" aria-label="Main features">
             {project.features.slice(0, 4).map((feature) => (
               <li key={feature} className="flex min-w-0 items-start gap-2 text-sm text-muted-foreground">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#22e584]" aria-hidden />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#f59e0b]" aria-hidden />
                 {feature}
               </li>
             ))}
@@ -124,8 +124,8 @@ export function ProjectsSection() {
               className={cn(
                 "min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 filter === item
-                  ? "border-transparent bg-gradient-to-r from-emerald-500 to-[#ff2d55] text-white shadow-[0_14px_34px_-10px_rgba(34,229,132,0.85)] ring-1 ring-white/25"
-                  : "glass text-muted-foreground hover:border-emerald-400/60 hover:text-foreground",
+                  ? "border-transparent bg-amber-500/15 text-white ring-1 ring-white/25"
+                  : "glass text-muted-foreground hover:border-amber-400/60 hover:text-foreground",
               )}
             >
               {item}

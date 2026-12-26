@@ -28,7 +28,7 @@ export function ProjectVisual({ project, large = false }: { project: Project; la
         aria-hidden
         className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
       />
-      <span className="absolute left-4 top-4 z-10 rounded-full border border-white/25 bg-black/60 px-3 py-1 font-mono text-[11px] font-semibold text-white shadow-lg backdrop-blur">
+      <span className="absolute left-4 top-4 z-10 rounded-full border border-white/25 bg-black/60 px-3 py-1 font-mono text-[11px] font-semibold text-white shadow-lg">
         {project.number} / 04
       </span>
     </div>
