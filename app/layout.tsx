@@ -35,6 +35,14 @@ export const metadata: Metadata = {
     "Pakistan",
   ],
   authors: [{ name: site.name, url: site.github }],
+  // KJ logo as the browser favicon on every device
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title,
     description,
