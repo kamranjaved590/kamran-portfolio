@@ -14,6 +14,8 @@ import {
   LayoutDashboard,
   Mail,
   MapPin,
+  MessageCircle,
+  Phone,
   MonitorSmartphone,
   Palette,
   Rocket,
@@ -116,6 +118,15 @@ function Hero() {
                 aria-label="LinkedIn profile (opens in a new tab)"
               >
                 <LinkedinIcon className="h-4.5 w-4.5" /> LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </a>
+              <a
+                href={site.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center gap-1.5 font-medium transition-colors hover:text-primary"
+                aria-label="Chat on WhatsApp (opens in a new tab)"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </a>
             </div>
           </Reveal>
@@ -669,6 +680,24 @@ function Contact() {
                     "Professional email coming soon — please use LinkedIn for now."
                   )}
                 </p>
+              </div>
+              <div className="card-premium rounded-[1.75rem] border border-white/10 bg-card p-6">
+                <p className="flex items-center gap-2.5 font-display font-bold text-foreground">
+                  <Phone className="h-5 w-5 text-primary" aria-hidden /> Mobile / WhatsApp
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 min-[420px]:pl-8">
+                  <a href={site.phoneHref} className="inline-flex min-h-11 items-center font-medium text-primary hover:underline">
+                    {site.phone}
+                  </a>
+                  <a
+                    href={site.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden /> Chat on WhatsApp
+                  </a>
+                </div>
               </div>
               <div className="card-premium rounded-[1.75rem] border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[#ff2d55]/15 p-6">
                 <p className="flex items-center gap-2.5 font-display font-bold text-foreground">

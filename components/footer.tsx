@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Download, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { navLinks, site } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
@@ -33,7 +33,7 @@ export function Footer() {
           </h2>
           <p className="mx-auto mt-6 max-w-xl leading-relaxed text-muted-foreground">
             Open to a {site.goal} role and freelance frontend projects. The fastest way to reach
-            me is email or LinkedIn.
+            me is email, WhatsApp or LinkedIn.
           </p>
           <div className="mt-9 flex flex-col items-stretch justify-center gap-3 min-[520px]:flex-row min-[520px]:items-center [&>*]:w-full min-[520px]:[&>*]:w-auto">
             {site.email ? (
@@ -41,6 +41,14 @@ export function Footer() {
                 <Mail aria-hidden /> Email Me <ArrowUpRight aria-hidden />
               </a>
             ) : null}
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
+              <MessageCircle aria-hidden /> WhatsApp Me
+            </a>
             <a
               href={site.linkedin}
               target="_blank"
@@ -84,6 +92,22 @@ export function Footer() {
                 <span className="min-w-0 break-all">{site.email}</span>
               </a>
             ) : null}
+            <a
+              href={site.phoneHref}
+              className="mt-1 flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+              {site.phone}
+            </a>
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+              Chat on WhatsApp
+            </a>
           </div>
 
           <nav aria-label="Footer navigation">

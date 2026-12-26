@@ -25,6 +25,9 @@ export const site = {
   github: "https://github.com/kamranjaved590",
   linkedin: "https://www.linkedin.com/in/kamran-javed-0a9706436",
   email: "kamranjaved9990@gmail.com" as string | null,
+  phone: "+92 306 0555102",
+  phoneHref: "tel:+923060555102",
+  whatsapp: "https://wa.me/923060555102",
   cvUrl: "/Kamran-Javed-CV.pdf" as string | null,
   photoUrl: "/profile.jpg" as string | null,
   url: "https://kamran-javed-portfolio.vercel.app", // TODO: update after deployment
