@@ -32,7 +32,7 @@ story = [
    "GitHub: github.com/kamranjaved590 &nbsp;|&nbsp; LinkedIn: linkedin.com/in/kamran-javed-0a9706436", "contact"),
 ]
 story += H("Professional Summary")
-story.append(P("Software Engineer and Frontend Developer with 7–9 months of practical project development and learning. "
+story.append(P("Software Engineer and Frontend Developer. Over the past 7–9 months, I have gained practical experience through hands-on project development and continuous learning. "
  "I build modern, responsive, and user-friendly web applications with React.js, Next.js, TypeScript, and Tailwind CSS, "
  "focusing on clean code, reusable components, REST API integration, and smooth user experiences. "
  "Seeking a Frontend Developer internship or junior Frontend Developer position."))
@@ -49,16 +49,19 @@ t.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-
 story.append(t)
 story += H("Featured Projects")
 story += [
- P("SmartHRX — AI-Powered Employee Management System", "proj"),
- B("SaaS-based HR platform with employee management, payroll tracking, dashboards, and analytics."),
- B("AI-powered chatbot, face-recognition attendance, multi-tenant architecture, and role-based interfaces."),
- P("Travel Agency Website &nbsp;<font color='#475569'>React.js, Tailwind CSS</font>", "proj"),
- B("Responsive travel website with destination browsing, package listings, and search and filtering."),
- B("API integration for dynamic content, reusable components, and a validated contact form."),
+ P("SmartHRX — AI-Powered Employee Management System &nbsp;<font color='#475569'>React.js, TypeScript, Supabase</font>", "proj"),
+ B("Final-year Software Engineering team project: employee management, attendance, payroll, leave, recruitment, and reports."),
+ B("AI assistant, role-based interfaces, dashboards, and analytics. GitHub: github.com/kamranjaved590/smarthrx"),
  P("Al-Madina Protein Farm &nbsp;<font color='#475569'>Next.js, Tailwind CSS</font>", "proj"),
  B("Professional poultry business website with products, gallery, farming process, and contact sections."),
  B("WhatsApp and Google Maps integration, with English/Urdu support and RTL layout for Urdu."),
  B("Live: poultryfarm1.vercel.app &nbsp;|&nbsp; GitHub: github.com/kamranjaved590/poultryfarm1"),
+ P("Restaurant POS &nbsp;<font color='#475569'>React.js, Vite, Tailwind CSS</font>", "proj"),
+ B("Role-based frontend demo for admin, waiter, and cashier workflows: tables, orders, checkout, and reports."),
+ B("Built with reusable components and local demo data. GitHub: github.com/kamranjaved590/restaurant-pos-frontend"),
+ P("Travel Wanderly &nbsp;<font color='#475569'>React.js, TypeScript, Tailwind CSS</font>", "proj"),
+ B("Responsive travel landing page with a destination showcase and modern, reusable UI components."),
+ B("Frontend showcase only. GitHub: github.com/kamranjaved590/wander-wise-trek"),
 ]
 story += H("Experience")
 story += [
