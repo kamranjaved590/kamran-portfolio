@@ -54,10 +54,11 @@ Still needed from Kamran:
    deployment yet; set `liveUrl` in `lib/data.ts` when they are deployed.
 2. **Project screenshots** — replace the CSS mockup placeholders in
    `components/project-visual.tsx` with real screenshots.
-3. **Contact form email service** — connect Resend/Formspree in
-   `components/contact-form.tsx` (`onSubmit`). Until then the form validates input
-   and honestly tells visitors the message was not sent.
-4. **Site URL** — update `site.url` in `lib/data.ts` after deployment (SEO/sitemap).
+3. **Site URL** — update `site.url` in `lib/data.ts` after deployment (SEO/sitemap).
+
+The contact form needs no email service or API key: "Send via Email" opens
+the visitor's email app with the message prefilled to Kamran, and "Send via
+WhatsApp" opens a prefilled WhatsApp chat.
 
 ## Deployment (Vercel)
 

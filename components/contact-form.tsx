@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import { site } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 /**
  * Contact form with plain React state + native browser validation.
- * This replaced react-hook-form + zod (a lot of JS for one small form),
- * which keeps the mobile bundle light. Same look, same messages.
+ * No backend or API key is needed: "Send via Email" opens the visitor's
+ * own email app with everything prefilled, and "Send via WhatsApp" opens
+ * a prefilled WhatsApp chat. The visitor just presses send there.
  */
 
 type Values = { name: string; email: string; subject: string; message: string; company: string };
@@ -33,25 +34,47 @@ const inputClass =
 export function ContactForm() {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
-  const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   const set = (name: keyof Values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setValues((v) => ({ ...v, [name]: e.target.value }));
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (values.company) return; // spam bot caught by honeypot
+  // Returns true when the form is valid and ready to send.
+  function checkForm() {
+    if (values.company) return false; // spam bot caught by honeypot
     const found = validate(values);
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
-    // TODO: connect an email service (e.g. Resend / Formspree) here once configured.
-    // Until then we are honest instead of faking a successful submission.
-    setSending(true);
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    setSending(false);
+    return Object.keys(found).length === 0;
+  }
+
+  // The message text shared by the email and WhatsApp options.
+  function messageText() {
+    return [
+      `Name: ${values.name.trim()}`,
+      `Email: ${values.email.trim()}`,
+      "",
+      values.message.trim(),
+    ].join("\n");
+  }
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!checkForm()) return;
+    // Open the visitor's email app, addressed to Kamran and prefilled.
+    const subject = encodeURIComponent(values.subject.trim());
+    const body = encodeURIComponent(messageText());
+    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     setNotice(
-      "Thanks for writing! The email service is not connected yet, so your message was not sent. Please reach me on LinkedIn for now — I reply there.",
+      "Your email app should open with the message ready — just press Send there and it will reach me. If nothing opened, you can email me directly or use WhatsApp below.",
+    );
+  }
+
+  function sendViaWhatsApp() {
+    if (!checkForm()) return;
+    const text = encodeURIComponent(`${values.subject.trim()}\n\n${messageText()}`);
+    window.open(`${site.whatsapp}?text=${text}`, "_blank", "noopener,noreferrer");
+    setNotice(
+      "WhatsApp should open with the message ready — just press Send there and it will reach me.",
     );
   }
 
@@ -124,34 +147,27 @@ export function ContactForm() {
       {notice ? (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-xl border border-[#ff2d55]/40 bg-[#ff2d55]/10 px-4 py-3 text-sm leading-relaxed text-foreground"
+          className="flex items-start gap-3 rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 text-sm leading-relaxed text-foreground"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#ff5c7a]" aria-hidden />
-          <p>
-            {notice}{" "}
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              Message me on LinkedIn
-            </a>
-          </p>
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
+          <p>{notice}</p>
         </div>
       ) : null}
 
-      <Button type="submit" size="lg" disabled={sending} className="w-full sm:w-auto">
-        {sending ? (
-          <>
-            <Loader2 className="animate-spin" aria-hidden /> Sending…
-          </>
-        ) : (
-          <>
-            <Send aria-hidden /> Send Message
-          </>
-        )}
-      </Button>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button type="submit" size="lg" className="w-full sm:w-auto">
+          <Mail aria-hidden /> Send via Email
+        </Button>
+        <Button
+          type="button"
+          size="lg"
+          variant="outline"
+          onClick={sendViaWhatsApp}
+          className="w-full sm:w-auto"
+        >
+          <MessageCircle aria-hidden /> Send via WhatsApp
+        </Button>
+      </div>
     </form>
   );
 }
