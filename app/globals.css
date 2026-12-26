@@ -221,3 +221,28 @@ img, svg, video { max-width: 100%; }
   .animate-scroll-cue, .animate-pulse-dot { animation: none !important; }
   .cursor-ring { display: none !important; }
 }
+
+/* Mobile performance: same look, far less GPU work while scrolling.
+   Big blur filters + backdrop-blur + infinite animations are the main
+   cause of jerky scrolling on phones, so they are lightened here.
+   Desktop keeps the full premium effects above. */
+@media (max-width: 768px) {
+  .glass {
+    background: rgba(10, 13, 11, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* Glow orbs become soft radial washes instead of filtered layers */
+  .animate-orb, .animate-float-slow, .animate-float-slower,
+  .animate-scroll-cue { animation: none; }
+  .blur-3xl, .blur-2xl { filter: blur(28px); opacity: 0.55; }
+  .backdrop-blur, .backdrop-blur-md {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .marquee-mask { mask-image: none; -webkit-mask-image: none; }
+  .card-premium { box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8); }
+  .card-premium::before { display: none; }
+  .text-glow-green, .text-glow-red { text-shadow: 0 0 12px rgba(34, 229, 132, 0.35); }
+  .chromatic-text::before, .chromatic-text::after { mix-blend-mode: normal; }
+}
