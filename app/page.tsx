@@ -273,8 +273,8 @@ function About() {
           <Reveal className="min-w-0 space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
               I am a Software Engineer from {site.location} with a strong interest in Frontend
-              Development. Over the past {site.experience.replace(" of practical", "")} of
-              practical project development and learning, I have built responsive websites and web
+              Development. Over the past 7–9 months, I have gained practical experience through
+              hands-on project development and continuous learning. I have built responsive websites and web
               applications — including an AI-powered employee management system built as a
               final-year team project, a bilingual business website, a restaurant POS frontend
               demo, and a travel landing page.
