@@ -109,9 +109,6 @@ export default async function ProjectPage({
         <Reveal delay={0.1} className="card-premium group mt-10 overflow-hidden rounded-[1.75rem] border border-white/10 shadow-2xl">
           <ProjectVisual project={project} large />
         </Reveal>
-        <p className="mt-3 text-center text-xs text-muted-foreground">
-          Interface preview placeholder — real screenshots will be added here.
-        </p>
 
         <div className="mt-10 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-2 [&>*]:min-w-0">
           <CaseSection title="Project Overview">
