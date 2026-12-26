@@ -133,6 +133,9 @@ function Hero() {
                   width={640}
                   height={760}
                   priority
+                  fetchPriority="high"
+                  sizes="(max-width: 640px) 336px, 384px"
+                  quality={70}
                   className="aspect-[4/4.1] w-full rounded-[1.5rem] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:aspect-[4/4.4] lg:aspect-[4/3.95]"
                 />
               ) : null}

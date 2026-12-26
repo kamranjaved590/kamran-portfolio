@@ -17,7 +17,11 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    let last = false;
+    const onScroll = () => {
+      const next = window.scrollY > 12;
+      if (next !== last) { last = next; setScrolled(next); }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -67,7 +71,7 @@ export function Navbar() {
             alt={`${site.name} KJ logo`}
             width={44}
             height={44}
-            priority
+            loading="eager"
             className="h-10 w-10 shrink-0 rounded-full object-cover shadow-[0_0_20px_-4px_rgba(34,229,132,0.9)] ring-1 ring-emerald-400/50 transition-transform duration-300 hover:scale-105 hover:-rotate-3 sm:h-11 sm:w-11"
           />
           {/* Name + title stay visible on mobile too, just a little smaller */}

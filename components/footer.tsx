@@ -1,9 +1,5 @@
-"use client";
-
-import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ArrowUp, ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import { navLinks, site } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -11,13 +7,11 @@ import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { Reveal } from "@/components/reveal";
 import { buttonVariants } from "@/components/ui/button";
 
-const emptySubscribe = () => () => {};
-
 /** Big cinematic footer CTA + link columns. */
 export function Footer() {
-  const pathname = usePathname();
-  const year = useSyncExternalStore(emptySubscribe, () => new Date().getFullYear(), () => 2026);
-  const hrefFor = (href: string) => (pathname === "/" ? href : `/${href}`);
+  const year = 2026; // plain value: keeps footer a server component (no client JS)
+  // "/#section" works from the home page and from project pages alike.
+  const hrefFor = (href: string) => `/${href}`;
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#030403]">
@@ -133,9 +127,8 @@ export function Footer() {
               >
                 <LinkedinIcon className="h-5 w-5" />
               </a>
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              <a
+                href="#home"
                 aria-label="Back to top"
                 className={cn(
                   buttonVariants({ size: "icon" }),
@@ -143,7 +136,7 @@ export function Footer() {
                 )}
               >
                 <ArrowUp aria-hidden />
-              </button>
+              </a>
             </div>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               Frontend Developer from Lahore, building modern, responsive web applications with

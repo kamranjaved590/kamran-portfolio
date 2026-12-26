@@ -1,17 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/data";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { CustomCursor } from "@/components/custom-cursor";
+import { DeferredCursor } from "@/components/deferred-cursor";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"], display: "swap",
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
 });
 
 const title = `${site.name} | Frontend Developer | React.js & Next.js`;
@@ -67,7 +66,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}>
+    <html lang="en" className={`dark ${geistSans.variable} ${spaceGrotesk.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
@@ -79,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <CustomCursor />
+        <DeferredCursor />
         <Navbar />
         <main id="main" className="w-full min-w-0 flex-1">
           {children}

@@ -1,8 +1,11 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
-
+/**
+ * Scroll reveal without any JavaScript.
+ * Browsers with scroll-driven animations fade/slide the block in as it
+ * enters the screen; older browsers simply show it (no hidden content).
+ * This replaced framer-motion, which was the biggest mobile JS cost.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -12,16 +15,10 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const style = delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined;
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className={className ? `reveal ${className}` : "reveal"} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }
